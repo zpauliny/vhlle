@@ -52,4 +52,5 @@ if(VHLLE_PARAMS_DIR)
 
     install(DIRECTORY ${VHLLE_PARAMS_DIR}/eos DESTINATION share/vhlle)
     install(DIRECTORY ${VHLLE_PARAMS_DIR}/ic  DESTINATION share/vhlle)
+    install(DIRECTORY ${VHLLE_PARAMS_DIR}/params  DESTINATION share/vhlle)
 endif()

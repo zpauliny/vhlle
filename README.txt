@@ -104,6 +104,13 @@ The following branches may be particularly useful:
  mv ic eos ../vhlle/
  mv params/* ../vhlle/params/
 
+ 5) Current cmake structure:
+ ```
+cmake .. -DCMAKE_INSTALL_PREFIX=${INSTALL_DIR}/vhlle
+make
+cmake --install .
+```
+
  II. RUNNING vHLLE
 
  1. to run vHLLE, cd into the vhlle subdirectory and type:
