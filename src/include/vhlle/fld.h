@@ -90,4 +90,7 @@ public:
  void InitialAnisotropies(double tau0);
 
  void addParticle(Particle _particle);
+
+ double energy_density_at(int ix, int iy, int iz, double tau=1.0);
+ double energy_density_at_position(double x, double y, double z, double tau=1.0);
 };

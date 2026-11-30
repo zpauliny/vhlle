@@ -3,6 +3,7 @@
 #include <ctime>
 #include <deque>
 #include <string>
+#include "fld.h"
 
 class EoS;
 class Fluid;
@@ -22,6 +23,7 @@ public:
     bool step();
     void finalize();
 
+    Fluid* fluid() const;
 private:
     void readCommandLine(int argc, char** argv);
     void checkGridDimension(int n, char axis);
