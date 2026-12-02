@@ -425,3 +425,7 @@ void Simulation::printParameters() {
          << "s0ScaleFactor = "    << s0ScaleFactor  << "\n"
          << "======= end parameters =======\n";
 }
+
+Fluid* Simulation::fluid() const {
+    return f;
+}

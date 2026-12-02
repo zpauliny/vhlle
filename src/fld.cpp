@@ -1437,3 +1437,41 @@ void Fluid::addParticle(Particle _particle) {
       getCell(ix,iy,iz)->addParticleSource(source);
  }
 }
+
+double Fluid::energy_density_at(int ix, int iy, int iz, double tau) {
+  Cell* c = getCell(ix, iy, iz);
+  double e, nb, nq, ns, vx, vy, vz;
+  getCMFvariables(c, tau, e, nb, nq, ns, vx, vy, vz);
+  return e;
+}
+
+double Fluid::energy_density_at_position(double x, double y, double z, double tau) {
+  int ix = (x - minx) / dx;
+  int iy = (y - miny) / dy;
+  int iz = (z - minz) / dz;
+  double vertex_000 = energy_density_at(ix, iy, iz, tau);
+
+  // could return 000 for 0-order or linear interpolation in cube
+
+  double vertex_100 = energy_density_at(ix + 1, iy    , iz    , tau);
+  double vertex_010 = energy_density_at(ix    , iy + 1, iz    , tau);
+  double vertex_001 = energy_density_at(ix    , iy    , iz + 1, tau);
+  double vertex_110 = energy_density_at(ix + 1, iy + 1, iz    , tau);
+  double vertex_101 = energy_density_at(ix + 1, iy    , iz + 1, tau);
+  double vertex_011 = energy_density_at(ix    , iy + 1, iz + 1, tau);
+  double vertex_111 = energy_density_at(ix + 1, iy + 1, iz + 1, tau);
+
+  double xd = (x - (minx + ix * dx)) / dx;
+  double yd = (y - (miny + iy * dy)) / dy;
+  double zd = (z - (minz + iz * dz)) / dz;
+
+  double c00 = vertex_000 * (1 - xd) + vertex_100 * xd;
+  double c01 = vertex_001 * (1 - xd) + vertex_101 * xd;
+  double c10 = vertex_010 * (1 - xd) + vertex_110 * xd;
+  double c11 = vertex_011 * (1 - xd) + vertex_111 * xd;
+
+  double c0 = c00 * (1 - yd) + c10 * yd;
+  double c1 = c01 * (1 - yd) + c11 * yd;
+
+  return c0 * (1 - zd) + c1 * zd;
+}
